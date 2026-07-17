@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* 
+  Linear-style sleek scrollbars and base dark mode styling.
+  V4 is fully integrated. Custom components will use utility classes directly.
+*/
+@layer base {
+  body {
+    @apply bg-zinc-950 text-zinc-100 antialiased selection:bg-zinc-800 selection:text-zinc-200 transition-colors duration-200;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  }
+
+  /* Light mode overrides */
+  html.light body {
+    @apply bg-zinc-50 text-zinc-900;
+  }
+  
+  html.light aside, 
+  html.light nav,
+  html.light header {
+    @apply bg-zinc-100/90 border-zinc-200;
+  }
+
+  html.light input,
+  html.light select,
+  html.light textarea {
+    @apply bg-white border-zinc-200 text-zinc-800 focus:border-zinc-400 placeholder-zinc-400;
+  }
+
+  html.light .bg-zinc-900,
+  html.light .bg-zinc-900\/20,
+  html.light .bg-zinc-900\/30,
+  html.light .bg-zinc-900\/50,
+  html.light .bg-zinc-900\/80 {
+    @apply bg-zinc-100 border-zinc-200 text-zinc-800;
+  }
+
+  html.light .bg-zinc-950,
+  html.light .bg-zinc-950\/40,
+  html.light .bg-zinc-950\/50,
+  html.light .bg-zinc-950\/60,
+  html.light .bg-zinc-950\/80 {
+    @apply bg-zinc-100/60 border-zinc-200 text-zinc-800;
+  }
+
+  html.light .text-zinc-200,
+  html.light .text-zinc-300,
+  html.light .text-zinc-450 {
+    @apply text-zinc-700;
+  }
+
+  html.light .text-zinc-150 {
+    @apply text-zinc-900;
+  }
+
+  html.light .text-zinc-500,
+  html.light .text-zinc-550,
+  html.light .text-zinc-600,
+  html.light .text-zinc-650 {
+    @apply text-zinc-400;
+  }
+
+  html.light .border-zinc-800,
+  html.light .border-zinc-850,
+  html.light .border-zinc-900,
+  html.light .border-zinc-900\/60,
+  html.light .border-zinc-900\/80 {
+    @apply border-zinc-200;
+  }
+
+  /* Custom scrollbar for webkit browsers */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-zinc-800 rounded-full hover:bg-zinc-700 transition-colors;
+  }
+  html.light ::-webkit-scrollbar-thumb {
+    @apply bg-zinc-300 hover:bg-zinc-400;
+  }
+}
+
+/* Print optimizations for PDF Export */
+@media print {
+  body, html {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12pt !important;
+  }
+  aside, nav, header, button, .no-print {
+    display: none !important;
+  }
+  main, .print-full {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+    background: transparent !important;
+  }
+  .print-page-break {
+    page-break-before: always;
+  }
+}

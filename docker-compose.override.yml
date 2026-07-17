@@ -1,0 +1,22 @@
+# docker-compose.override.yml — Development overrides
+# Applied automatically alongside docker-compose.yml in dev environments.
+# Never commit secrets to this file.
+
+services:
+  backend:
+    build:
+      target: builder    # Use builder stage for hot-reload (has dev deps)
+    command: >
+      uvicorn app.main:app
+      --host 0.0.0.0
+      --port 8000
+      --reload
+      --reload-dir /app/app
+      --log-level debug
+    volumes:
+      - ./backend:/app   # Mount source for hot-reload
+    environment:
+      ENVIRONMENT: development
+      DEBUG: "true"
+      DB_ECHO: "false"
+      LOG_LEVEL: DEBUG
