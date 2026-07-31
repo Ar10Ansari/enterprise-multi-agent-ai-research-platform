@@ -67,7 +67,7 @@ dev = [
     "faker>=33.0.0",
 
     # Test DB
-    "aiosqlite>=0.20.0",
+    "aiosqlite>=0.22.1",
 
     # Code quality
     "ruff>=0.8.0",
