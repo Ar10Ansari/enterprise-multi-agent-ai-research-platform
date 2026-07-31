@@ -24,7 +24,7 @@ dependencies = [
     "pgvector>=0.3.6",
 
     # Redis
-    "redis[hiredis]>=5.2.0",
+    "redis[hiredis]>=8.0.1",
 
     # Pydantic & settings
     "pydantic>=2.10.0",
